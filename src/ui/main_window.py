@@ -7,7 +7,7 @@ from typing import Any
 
 import mss
 from PyQt6.QtCore import Qt, pyqtSignal, QObject
-from PyQt6.QtGui import QFont
+from PyQt6.QtGui import QFont, QFontMetrics
 from PyQt6.QtWidgets import (
     QCheckBox,
     QComboBox,
@@ -17,6 +17,7 @@ from PyQt6.QtWidgets import (
     QMainWindow,
     QMessageBox,
     QPushButton,
+    QSizePolicy,
     QVBoxLayout,
     QWidget,
 )
@@ -215,7 +216,14 @@ class MainWindow(QMainWindow):
         self.count_label = QLabel("0")
         self.count_label.setObjectName("statValue")
         self.count_label.setFont(theme.font(font_family, 56, QFont.Weight.Bold))
-        self.count_label.setAlignment(Qt.AlignmentFlag.AlignLeft)
+        self.count_label.setAlignment(
+            Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter
+        )
+        self.count_label.setMinimumHeight(64)
+        self.count_label.setSizePolicy(
+            QSizePolicy.Policy.Expanding,
+            QSizePolicy.Policy.Fixed,
+        )
 
         self.status_pill = QLabel("Idle")
         self.status_pill.setObjectName("statusPill")
@@ -318,10 +326,32 @@ class MainWindow(QMainWindow):
         footer.setStyleSheet("color: #5C6478; font-size: 12px; padding-top: 8px;")
         layout.addWidget(footer)
 
+    def _fit_count_font(self, text: str) -> None:
+        """Shrink the session count so large numbers stay inside the window."""
+        margins = 56  # window left/right padding
+        available = max(80, self.width() - margins)
+        if self.count_label.width() > 40:
+            available = max(80, self.count_label.width())
+
+        size = 56
+        while size >= 22:
+            font = theme.font(self._font_family, size, QFont.Weight.Bold)
+            if QFontMetrics(font).horizontalAdvance(text) <= available:
+                self.count_label.setFont(font)
+                return
+            size -= 2
+        self.count_label.setFont(theme.font(self._font_family, 22, QFont.Weight.Bold))
+
     def _on_count(self, count: int) -> None:
         self._count = count
-        self.count_label.setText(str(count))
+        text = str(count)
+        self.count_label.setText(text)
+        self._fit_count_font(text)
         self.bridge.count_changed.emit(count)
+
+    def resizeEvent(self, event) -> None:  # noqa: N802
+        super().resizeEvent(event)
+        self._fit_count_font(str(self._count))
 
     def _on_state(self, label: str) -> None:
         self.status_pill.setText(label)

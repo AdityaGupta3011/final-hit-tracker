@@ -72,7 +72,6 @@ def app_stylesheet(family: str) -> str:
     }}
     QLabel#statValue {{
         color: {TEXT};
-        font-size: 56px;
         font-weight: 700;
     }}
     QLabel#statLabel {{

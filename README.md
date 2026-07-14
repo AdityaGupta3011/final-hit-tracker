@@ -39,6 +39,19 @@ Or double-click `Run Final Hit Tracker.bat` after the venv is set up.
 
 ---
 
+## Download the Windows exe
+
+Grab the latest `FinalHitTracker.exe` from
+[Releases](https://github.com/AdityaGupta3011/final-hit-tracker/releases).
+
+1. Put the exe in its own folder
+2. Run it
+3. Set **Game resolution**, recalibrate, then **Start tracking**
+
+Windows SmartScreen may warn on unsigned builds — More info → Run anyway.
+
+---
+
 ## First-time setup in the app
 
 1. Set **Game resolution** to match Marvel Rivals (`1080p` / `1440p` / `2160p`)
