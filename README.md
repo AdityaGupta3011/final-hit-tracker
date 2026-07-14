@@ -26,7 +26,7 @@ Made by Dirac.
 ## Install from source
 
 ```powershell
-git clone https://github.com/Dirac3011/final-hit-tracker.git
+git clone https://github.com/AdityaGupta3011/final-hit-tracker.git
 cd final-hit-tracker
 
 py -3.12 -m venv .venv
