@@ -1,0 +1,6 @@
+mss>=9.0.1
+numpy>=1.26.0
+opencv-python>=4.8.0
+pywin32>=306
+PyQt6>=6.6.0
+pyinstaller>=6.3.0
